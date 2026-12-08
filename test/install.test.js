@@ -2884,7 +2884,9 @@ test('eda-review-business checks applicable business rules without replacing tas
   assert.match(prompt, /Не выдумывай его, если передано `task: unknown`/);
   assert.match(prompt, /Если `BUSINESS_FILES=none`/);
   assert.match(prompt, /— дефект бизнес-логики/);
-  assert.match(prompt, /— рассинхронизация business-документации, а не автоматическое доказательство неверной реализации/);
+  assert.match(prompt, /\*\*Устаревшее правило:\*\*/);
+  assert.match(prompt, /\*\*Пробел в карточке:\*\*/);
+  assert.match(prompt, /согласованный источник, фактическое изменение и устаревший текст либо раздел/);
   assert.match(prompt, /^    repro: /m);
   assert.match(prompt, /check: business/);
   assert.match(prompt, /business-карточка.*код, diff, задача или план/s);
@@ -3581,7 +3583,7 @@ test('update renders platform skill copies from packaged sources', async () => {
     assert.match(codex, /`update_plan` его не заменяет/);
   }
 
-  for (const file of ['defects.md', 'triage.md', 'checks/security.md', 'checks/plan-alignment.md']) {
+  for (const file of ['defects.md', 'triage.md', 'checks/business.md', 'checks/security.md', 'checks/plan-alignment.md']) {
     const source = await fs.readFile(path.join(REVIEW_REFERENCES, file), 'utf8');
     assert.equal(await fs.readFile(path.join(cwd, '.claude/skills/eda-review/references', file), 'utf8'), source);
     assert.equal(await fs.readFile(path.join(cwd, '.agents/skills/eda-review/references', file), 'utf8'), source);
